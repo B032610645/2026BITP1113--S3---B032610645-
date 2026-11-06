@@ -1,0 +1,75 @@
+#include <iostream>
+using namespace std;
+
+void printHeader();
+float getScore();
+char determineGrade(float avg);
+void displayResult(float avg, char grade);
+
+int main() {
+	float totalSum = 0;
+	float average = 0;
+	char grade;
+
+	printHeader();
+
+	for (int i = 1; i <= 5; i++) {
+		totalSum += getScore();
+	}
+
+	average = totalSum / 5.0;
+
+	grade = determineGrade(average);
+
+	displayResult(average, grade);
+
+	return 0;
+
+}
+
+void printHeader() {
+	cout << "Find Average for 5 Scores" << endl;
+	cout << "---------------------------------" << endl;
+	cout << "---------------------------------" << endl;
+}
+
+float getScore() {
+	float score;
+	while (true) {
+		cout << "Enter score: ";
+		cin >> score;
+
+		if (score >= 0 && score <= 100) {
+			return score;
+		}
+		else {
+			cout << " !!! INVALID SCORE" << endl;
+		}
+	}
+}
+
+char determineGrade(float avg) {
+	if (avg >= 80 && avg <= 100) {
+		return 'A';
+	}
+	else if (avg >= 65) {
+		return 'B';
+	}
+	else if (avg >= 50) {
+		return 'C';
+	}
+	else if (avg >= 40) {
+		return 'D';
+	}
+	else {
+		return 'F';
+
+	}
+}
+
+void displayResult(float avg, char grade) {
+	cout << "The average score is " << avg << endl;
+	cout << "The average grade is " << grade << endl;
+	cout << "---------------------------------" << endl;
+	cout << "---------------------------------" << endl;
+}
