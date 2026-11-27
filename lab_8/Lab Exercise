@@ -1,0 +1,50 @@
+#include <iostream>
+using namespace std;
+
+void updatePopulation(double& Pop, double birthRate, double deathRate);
+
+int main()
+{
+	int startPop, birth, death, years;
+
+	cout << "Enter size of a population (Minimum 2): ";
+	cin >> startPop;
+
+	while (startPop < 2) {
+		cout << "Invalid Population. " << endl;
+		cout << "Enter size of a population (Minimum 2): ";
+		cin >> startPop;
+	}
+
+	cout << "Enter approximate number of births (Annually): ";
+	cin >> birth;
+
+	cout << "Enter approximate number of deaths (Annually): ";
+	cin >> death;
+
+	cout << "Enter number of projected years (Minimum 1): ";
+	cin >> years;
+	while (years < 1) {
+		cout << "Invalid Years. " << endl;
+		cout << "Enter size of a population (Minimum 1): ";
+		cin >> years;
+	}
+	double currentPop = static_cast<double>(startPop);
+
+	for (int i = 1; i <= years; i++)
+
+	{
+		updatePopulation(currentPop, birth, death);
+		cout << "Projected population for Year " << i << " is " << static_cast<int>(currentPop) << endl;
+	}
+
+	return 0;
+}
+void updatePopulation(double& Pop, double birth, double death) {
+	double birthRate = static_cast<double>(birth) / Pop;
+	double deathRate = static_cast<double>(death) / Pop;
+
+
+	Pop = Pop * (1 + birthRate) * (1 - deathRate);
+
+}
